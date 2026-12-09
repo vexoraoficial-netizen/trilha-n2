@@ -1,7 +1,7 @@
 {
   "name": "trilha-n2",
   "productName": "Trilha N2",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Painel de estudos para Suporte Técnico N2 de Raul e Yasmim",
   "author": "Raul Silva Godoy",
   "main": "main.js",

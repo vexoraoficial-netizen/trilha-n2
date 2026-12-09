@@ -1,3 +1,6 @@
+@font-face{font-family:Carlito;font-weight:400;font-style:normal;src:url(fonts/carlito-Regular.woff2) format('woff2')}
+@font-face{font-family:Carlito;font-weight:700;font-style:normal;src:url(fonts/carlito-Bold.woff2) format('woff2')}
+@font-face{font-family:Carlito;font-weight:400;font-style:italic;src:url(fonts/carlito-Italic.woff2) format('woff2')}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
@@ -288,3 +291,58 @@ body[data-who=home] .home-wrap{padding-top:0}
 #ver{color:#555563;margin-left:4px}
 body[data-who=home] .btn.ghost{color:var(--ink)}
 .net span{max-width:200px;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Currículo: formulário ---------- */
+.cvwrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:start}
+.cvform{display:grid;gap:16px;min-width:0}
+.cvbar{display:flex;gap:20px;align-items:center;padding:18px 22px}
+.cvb{flex:1;display:grid;gap:6px}
+.cvb b{font-size:16px}
+.cvb span{font-size:13px;color:var(--mut)}
+.cvb .meter2{margin:4px 0 0}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.cvc{padding:20px 22px;display:grid;gap:12px}
+.cvc h3{font-size:15px;font-weight:650}
+.cvc .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cvc .hint{margin:-4px 0 0;font-size:13px;color:var(--mut)}
+.cvc textarea{resize:vertical;line-height:1.5}
+.cvitem{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;background:var(--bg)}
+.cvprev{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow:auto;background:var(--sf2);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px;justify-items:center}
+.cvprev-h{display:grid;gap:2px;justify-items:start;width:100%}
+.cvprev-h b{font-size:14px}
+.cvprev-h span{font-size:12.5px;color:var(--mut)}
+.cvprev .cvp{zoom:.72;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+@media (max-width:1250px){.cvwrap{grid-template-columns:1fr}.cvprev{position:static;max-height:none}}
+
+/* ---------- Currículo: documento (modelo do Thiago, medidas em pt) ---------- */
+.cvp{font:10pt/12.3pt Carlito,Calibri,sans-serif;color:#000;background:#fff;width:595.3pt;min-height:841.9pt;padding:36pt 45pt;text-align:left;-webkit-font-smoothing:auto}
+.cvp *{min-width:auto;margin:0;padding:0;box-sizing:border-box}
+.cvp .cv-hd{text-align:center}
+.cvp .cv-name{font-size:20pt;line-height:24pt;font-weight:700;color:#1F3A5F;margin-top:-1pt;margin-bottom:1pt}
+.cvp .cv-hl{margin-bottom:1pt;font-size:10.5pt;line-height:15pt;color:#555;margin-top:0}
+.cvp .cv-ct{font-size:9.5pt;line-height:13pt}
+.cvp u{color:#1F3A5F;text-decoration:underline}
+.cvp .cv-sep{color:#555}
+.cvp .cv-s{margin-top:9pt}
+.cvp h2{font-size:11pt;line-height:13pt;font-weight:700;text-transform:uppercase;color:#1F3A5F;border-bottom:.75pt solid #1F3A5F;padding-bottom:2.7pt;margin-bottom:3.2pt;break-after:avoid}
+.cvp p{margin:0}
+.cvp .cv-e{break-inside:avoid;margin-top:3.6pt}
+.cvp .cv-e:first-of-type{margin-top:0}
+.cvp .cv-r{display:flex;justify-content:space-between;align-items:baseline;gap:12pt}
+.cvp .cv-dt{color:#555;white-space:nowrap;font-size:9.5pt}
+.cvp .cv-i{font-style:italic;font-size:9.5pt;color:#555;margin-bottom:2.4pt}
+.cvp ul{list-style:none;margin:0}
+.cvp li{position:relative;padding-left:18pt;margin-bottom:.6pt}
+.cvp li::before{content:"\2022";position:absolute;left:7pt}
+.cvp .cv-c{margin-bottom:1.3pt}
+.cvp .cv-ph{color:#a3acbb}
+.cvp .cv-ph *{color:inherit}
+.cvp span.cv-ph{border-radius:2pt}
+#cvprint{display:none}
+@page{size:A4;margin:36pt 45pt}
+@media print{
+  html,body{height:auto!important;background:#fff!important}
+  body.printing>*:not(#cvprint){display:none!important}
+  body.printing #cvprint{display:block}
+  #cvprint .cvp{width:auto;min-height:0;padding:0;zoom:1}
+}

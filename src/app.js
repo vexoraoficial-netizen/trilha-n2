@@ -74,7 +74,8 @@ const SECS = [
   ['note', 'Anotações', '<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/>'],
   ['image', 'Imagens', '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/>'],
   ['project', 'Projetos', '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/>'],
-  ['link', 'Links', '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>']
+  ['link', 'Links', '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'],
+  ['cv', 'Currículo', '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/>']
 ];
 const ICO = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const STATUS = ['A fazer', 'Fazendo', 'Concluído'];
@@ -104,7 +105,7 @@ const nDone = w => ALL.filter(id => done(w, id)).length;
 const pct = w => Math.round(nDone(w) / ALL.length * 100);
 const stDone = (w, s) => s.s.filter(x => done(w, x[0])).length;
 const stagesDone = w => TRILHA.filter(s => stDone(w, s) === s.s.length).length;
-const itemsOf = (w, k) => S.items.filter(i => i.who === w && (!k || i.kind === k));
+const itemsOf = (w, k) => S.items.filter(i => i.who === w && (k ? i.kind === k : i.kind !== 'cv'));
 const nextOf = w => { for (const s of TRILHA) for (const x of s.s) if (!done(w, x[0])) return { s: s.t, t: x[1] }; return null; };
 const dt = ts => new Date(ts).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
 const domain = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
@@ -120,14 +121,14 @@ function ringSvg(v, c, track, sw = 10) {
 function nav() {
   const home = `<button class="nv" data-go="home" aria-current="${R.who === 'home'}" title="Início">${ICO('<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/>')}<span class="tx">Início</span></button>`;
   const grp = w => `<div class="grp" style="--c:${PEOPLE[w].c}"><div class="grp-h"><span class="dot" style="background:${PEOPLE[w].c}"></span><span class="nm">${PEOPLE[w].n}</span><span class="pc" style="color:${PEOPLE[w].l}">${pct(w)}%</span></div>` +
-    SECS.map(([k, n, ic]) => `<button class="nv" data-go="${w}" data-sec="${k}" title="${n} de ${PEOPLE[w].n}" aria-current="${R.who === w && R.sec === k}">${ICO(ic)}<span class="tx">${n}</span><span class="ct">${k === 'trilha' ? nDone(w) + '/' + ALL.length : itemsOf(w, k).length || ''}</span></button>`).join('') + '</div>';
+    SECS.map(([k, n, ic]) => `<button class="nv" data-go="${w}" data-sec="${k}" title="${n} de ${PEOPLE[w].n}" aria-current="${R.who === w && R.sec === k}">${ICO(ic)}<span class="tx">${n}</span><span class="ct">${k === 'trilha' ? nDone(w) + '/' + ALL.length : k === 'cv' ? (pct(w) === 100 ? '✓' : '') : itemsOf(w, k).length || ''}</span></button>`).join('') + '</div>';
   $('#nav').innerHTML = home + grp('raul') + grp('yasmim');
 }
 
 /* ================= Início ================= */
 function home() {
   const tot = ALL.length * 2, both = nDone('raul') + nDone('yasmim');
-  const mats = S.items.length;
+  const mats = S.items.filter(i => i.kind !== 'cv').length;
   const r1 = 50 - 6, C1 = 2 * Math.PI * r1, r2 = 50 - 18, C2 = 2 * Math.PI * r2;
   const duo = `<svg viewBox="0 0 100 100">
     <circle cx="50" cy="50" r="${r1}" fill="none" stroke="#ede9fe" stroke-width="8"/>
@@ -156,7 +157,7 @@ function home() {
   const ev = [];
   for (const w of ['raul', 'yasmim']) for (const [id, ts] of Object.entries(S.prog[w] || {})) { const st = TRILHA.find(s => s.s.some(x => x[0] === id)); const tp = st?.s.find(x => x[0] === id); if (tp) ev.push({ w, ts, t: 'Concluiu: ' + tp[1] }); }
   const KN = { note: 'Nova anotação', image: 'Nova imagem', project: 'Novo projeto', link: 'Novo link', study: 'Novo tema de estudo' };
-  for (const i of S.items) ev.push({ w: i.who, ts: i.ts, t: `${KN[i.kind]}: ${i.title || 'sem título'}` });
+  for (const i of S.items) if (KN[i.kind]) ev.push({ w: i.who, ts: i.ts, t: `${KN[i.kind]}: ${i.title || 'sem título'}` });
   ev.sort((a, b) => b.ts - a.ts);
   const acts = ev.length ? `<ul class="act">${ev.slice(0, 8).map(e => `<li><span class="dot" style="background:${PEOPLE[e.w].c}"></span><div>${esc(e.t)}<small>${PEOPLE[e.w].n} · ${dt(e.ts)}</small></div></li>`).join('')}</ul>` : `<div class="empty" style="margin:12px 22px 22px">Quando vocês marcarem tópicos ou salvarem materiais, tudo aparece aqui.</div>`;
   return `<div class="page">
@@ -291,7 +292,7 @@ function render(keepScroll) {
   const w = R.who;
   const crumb = w === 'home' ? 'Início' : `<span class="hl">${PEOPLE[w].n}</span> <span class="mut">/</span> ${SECS.find(s => s[0] === R.sec)[1]}`;
   const top = `<div class="topbar"><span class="crumb">${crumb}</span></div>`;
-  $('#view').innerHTML = top + (w === 'home' ? home() : `<div class="page">${{ trilha, study: studies, note: notes, image: images, project: projects, link: links }[R.sec](w)}</div>`);
+  $('#view').innerHTML = top + (w === 'home' ? home() : `<div class="page">${{ trilha, study: studies, note: notes, image: images, project: projects, link: links, cv: cvPage }[R.sec](w)}</div>`);
   if (keepScroll) $('#view').scrollTop = sc;
 }
 function go(w, sec, tab) { R = { who: w, sec: sec || 'trilha' }; if (tab != null && UI.tab[R.sec] !== undefined) UI.tab[R.sec] = tab; UI.q = ''; UI.stage = ''; render(); $('#view').scrollTop = 0; }

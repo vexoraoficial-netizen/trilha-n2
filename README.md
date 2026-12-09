@@ -54,3 +54,7 @@ npm.cmd run release
 ```
 
 O último comando aumenta o número da versão, envia tudo e cria a tag. O GitHub gera os instaladores em alguns minutos e os apps instalados passam a avisar.
+
+## Currículo
+
+Cada pessoa tem a aba **Currículo**, no mesmo layout do currículo modelo (Carlito, azul #1F3A5F, A4). Os dados de contato vêm preenchidos, as competências saem dos tópicos concluídos na trilha e os projetos concluídos entram sozinhos. O botão **Gerar PDF** libera quando a trilha chega em 100%.

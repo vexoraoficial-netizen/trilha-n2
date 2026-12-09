@@ -59,6 +59,17 @@ ipcMain.handle('importBackup', async () => {
   return b.data || null;
 });
 
+ipcMain.handle('cvPdf', async (e, nome) => {
+  const win = BrowserWindow.fromWebContents(e.sender);
+  const data = await e.sender.printToPDF({ preferCSSPageSize: true, printBackground: true });
+  const limpo = String(nome || 'Currículo').replace(/[^\p{L}\p{N} ]/gu, '').trim() || 'Currículo';
+  const { filePath, canceled } = await dialog.showSaveDialog(win, { defaultPath: `Curriculo ${limpo}.pdf`, filters: [{ name: 'PDF', extensions: ['pdf'] }] });
+  if (canceled || !filePath) return false;
+  fs.writeFileSync(filePath, data);
+  shell.showItemInFolder(filePath);
+  return true;
+});
+
 let winRef = null;
 const send = (ch, v) => { try { winRef && !winRef.isDestroyed() && winRef.webContents.send(ch, v); } catch {} };
 function setupUpdater(win) {

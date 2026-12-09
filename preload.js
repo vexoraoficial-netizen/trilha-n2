@@ -9,6 +9,7 @@ contextBridge.exposeInMainWorld('trilhaApi', {
   openDataFolder: () => ipcRenderer.invoke('openDataFolder'),
   exportBackup: d => ipcRenderer.invoke('exportBackup', d),
   importBackup: () => ipcRenderer.invoke('importBackup'),
+  cvPdf: n => ipcRenderer.invoke('cvPdf', n),
   version: () => ipcRenderer.invoke('version'),
   checkUpdate: () => ipcRenderer.invoke('update:check'),
   downloadUpdate: () => ipcRenderer.invoke('update:download'),
