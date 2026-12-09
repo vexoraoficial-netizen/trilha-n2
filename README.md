@@ -12,7 +12,7 @@ Vá em **Releases** aqui no GitHub e baixe o arquivo do seu sistema:
 | Mac | `Trilha-N2-x.x.x-mac-universal.dmg` |
 | Linux | `Trilha-N2-x.x.x-linux-x86_64.AppImage` ou `.deb` |
 
-No Windows é só abrir o .exe, clicar em Avançar e pronto: o atalho aparece na área de trabalho e no menu Iniciar. Como o app não tem assinatura digital paga, o Windows pode mostrar a tela "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**.
+No Windows é só abrir o .exe: ele instala sozinho, cria o atalho na área de trabalho e no menu Iniciar e já abre o app. Se já existir uma versão instalada, ela é substituída automaticamente e os dados são mantidos. Como o app não tem assinatura digital paga, o Windows pode mostrar a tela "O Windows protegeu o computador". Clique em **Mais informações** e depois em **Executar assim mesmo**.
 
 No Mac, abra o .dmg e arraste o app para Aplicativos. Na primeira vez, clique com o botão direito no app e escolha **Abrir**.
 
@@ -40,3 +40,17 @@ git tag v1.0.1
 git push && git push --tags
 ```
 3. Em poucos minutos a aba **Actions** gera os instaladores e eles aparecem sozinhos em **Releases**.
+
+## Atualizações automáticas
+
+Quando uma versão nova é publicada aqui no GitHub, o app instalado mostra um aviso "Nova versão disponível". Basta clicar em **Atualizar agora**. O app baixa, reinstala e abre sozinho, sem perder dados. Também dá para conferir manualmente em **Buscar atualização**, no menu lateral.
+
+Para publicar uma atualização, depois de mexer no código:
+
+```
+git add .
+git commit -m "o que mudou"
+npm.cmd run release
+```
+
+O último comando aumenta o número da versão, envia tudo e cria a tag. O GitHub gera os instaladores em alguns minutos e os apps instalados passam a avisar.

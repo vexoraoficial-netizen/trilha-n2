@@ -437,6 +437,25 @@ document.addEventListener('submit', e => {
 });
 function togglePin() { document.body.classList.toggle('pin'); try { localStorage.setItem('trilha-pin', document.body.classList.contains('pin') ? '1' : ''); } catch {} }
 try { if (localStorage.getItem('trilha-pin')) document.body.classList.add('pin'); } catch {}
+/* ---------- atualização automática ---------- */
+function updBox(html, close) {
+  const m = $('#modal'); m.hidden = false;
+  m.innerHTML = `<div class="mbox" style="text-align:center">${html}</div>`;
+  if (close) m.querySelector('[data-x]').onclick = closeModal;
+}
+if (store.onUpdate) {
+  store.onUpdate(u => {
+    if (u.s === 'available') {
+      updBox(`<h2>Nova versão disponível</h2><p class="mut" style="margin:0">A versão ${esc(u.v)} está pronta. A atualização leva poucos segundos e o app reabre sozinho. Seus dados não são apagados.</p><div class="act2" style="justify-content:center"><button class="btn ghost" data-x>Depois</button><button class="btn" id="upd-go">Atualizar agora</button></div>`, true);
+      $('#upd-go').onclick = () => { updBox('<h2>Baixando atualização</h2><div class="meter2" style="margin:8px 0"><i id="upd-bar" style="width:0%"></i></div><p class="mut" id="upd-pc" style="margin:0">0%</p>'); store.downloadUpdate(); };
+    } else if (u.s === 'progress') { const b = $('#upd-bar'); if (b) { b.style.width = u.p + '%'; $('#upd-pc').textContent = u.p + '%'; } }
+    else if (u.s === 'ready') updBox('<h2>Atualização pronta</h2><p class="mut" style="margin:0">Reiniciando o app…</p>');
+    else if (u.s === 'none') { if (updBox.manual) { updBox.manual = false; toast('Você já está na versão mais recente'); } }
+    else if (u.s === 'error') { closeModal(); if (updBox.manual) { updBox.manual = false; toast('Não foi possível verificar agora'); } }
+  });
+  $('#upd').onclick = async () => { updBox.manual = true; toast('Buscando atualização…'); if (!(await store.checkUpdate())) { updBox.manual = false; toast('Disponível só no app instalado'); } };
+  store.version().then(v => { $('#ver').textContent = v ? 'v' + v : ''; });
+}
 $('#bk-exp').onclick = async () => { if (await store.exportBackup(S)) toast('Backup exportado'); };
 $('#bk-imp').onclick = async () => { const d = await store.importBackup(); if (d) { S = d; S.prog ||= { raul: {}, yasmim: {} }; S.items ||= []; persist(); Sync.pushAll(S); render(); toast('Backup importado'); } };
 

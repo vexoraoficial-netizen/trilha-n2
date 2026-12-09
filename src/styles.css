@@ -287,3 +287,6 @@ body[data-who=home] .home-wrap{padding-top:0}
 .net i{width:8px;height:8px;border-radius:50%;background:#8a8a99;flex:none}
 .net.on i{background:#2fa36b;box-shadow:0 0 0 3px rgba(47,163,107,.2)}
 .net.off i{background:#e5a23c}
+
+#ver{color:#555563;margin-left:4px}
+body[data-who=home] .btn.ghost{color:var(--ink)}

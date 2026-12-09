@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, shell, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
+const { autoUpdater } = require('electron-updater');
 
 const DATA_DIR = app.getPath('userData');
 const DATA_FILE = path.join(DATA_DIR, 'dados.json');
@@ -16,6 +17,7 @@ function createWindow() {
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
   });
   win.loadFile(path.join(__dirname, 'src', 'index.html'));
+  setupUpdater(win);
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
 }
 
@@ -56,6 +58,25 @@ ipcMain.handle('importBackup', async () => {
   for (const [f, b64] of Object.entries(b.imgs || {})) fs.writeFileSync(path.join(IMG_DIR, path.basename(f)), Buffer.from(b64, 'base64'));
   return b.data || null;
 });
+
+let winRef = null;
+const send = (ch, v) => { try { winRef && !winRef.isDestroyed() && winRef.webContents.send(ch, v); } catch {} };
+function setupUpdater(win) {
+  winRef = win;
+  if (!app.isPackaged) return;
+  autoUpdater.autoDownload = false;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on('update-available', i => send('update', { s: 'available', v: i.version }));
+  autoUpdater.on('update-not-available', () => send('update', { s: 'none' }));
+  autoUpdater.on('download-progress', p => send('update', { s: 'progress', p: Math.round(p.percent) }));
+  autoUpdater.on('update-downloaded', () => { send('update', { s: 'ready' }); setTimeout(() => autoUpdater.quitAndInstall(true, true), 1200); });
+  autoUpdater.on('error', e => send('update', { s: 'error', m: String((e && e.message) || e).slice(0, 160) }));
+  win.webContents.once('did-finish-load', () => setTimeout(() => autoUpdater.checkForUpdates().catch(() => {}), 3000));
+  setInterval(() => autoUpdater.checkForUpdates().catch(() => {}), 30 * 60 * 1000);
+}
+ipcMain.handle('update:check', () => app.isPackaged ? autoUpdater.checkForUpdates().then(() => true).catch(() => false) : false);
+ipcMain.handle('update:download', () => autoUpdater.downloadUpdate().catch(e => send('update', { s: 'error', m: String(e.message || e) })));
+ipcMain.handle('version', () => app.getVersion());
 
 app.whenReady().then(createWindow);
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

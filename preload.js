@@ -8,5 +8,9 @@ contextBridge.exposeInMainWorld('trilhaApi', {
   open: u => ipcRenderer.invoke('open', u),
   openDataFolder: () => ipcRenderer.invoke('openDataFolder'),
   exportBackup: d => ipcRenderer.invoke('exportBackup', d),
-  importBackup: () => ipcRenderer.invoke('importBackup')
+  importBackup: () => ipcRenderer.invoke('importBackup'),
+  version: () => ipcRenderer.invoke('version'),
+  checkUpdate: () => ipcRenderer.invoke('update:check'),
+  downloadUpdate: () => ipcRenderer.invoke('update:download'),
+  onUpdate: cb => ipcRenderer.on('update', (_e, v) => cb(v))
 });

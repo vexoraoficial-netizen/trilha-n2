@@ -1,7 +1,7 @@
 {
   "name": "trilha-n2",
   "productName": "Trilha N2",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Painel de estudos para Suporte Técnico N2 de Raul e Yasmim",
   "author": "Raul Silva Godoy",
   "main": "main.js",
@@ -10,7 +10,8 @@
     "dist": "electron-builder",
     "dist:win": "electron-builder --win",
     "dist:mac": "electron-builder --mac",
-    "dist:linux": "electron-builder --linux"
+    "dist:linux": "electron-builder --linux",
+    "release": "npm version patch -m \"versão %s\" && git push && git push --tags"
   },
   "devDependencies": {
     "electron": "^38.0.0",
@@ -20,19 +21,66 @@
     "appId": "com.raulgodoy.trilhan2",
     "productName": "Trilha N2",
     "artifactName": "Trilha-N2-${version}-${os}-${arch}.${ext}",
-    "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["main.js", "preload.js", "src/**/*", "package.json"],
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
-    "nsis": {
-      "oneClick": false,
-      "perMachine": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "Trilha N2"
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
     },
-    "mac": { "target": [{ "target": "dmg", "arch": ["universal"] }], "icon": "build/icon.png", "category": "public.app-category.education" },
-    "linux": { "target": ["AppImage", "deb"], "icon": "build/icon.png", "category": "Education", "maintainer": "Raul Silva Godoy <rauldoi345@gmail.com>" },
-    "publish": null
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Trilha N2",
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.education"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Education",
+      "maintainer": "Raul Silva Godoy <rauldoi345@gmail.com>"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "vexoraoficial-netizen",
+        "repo": "trilha-n2"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
   }
 }
