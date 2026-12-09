@@ -290,7 +290,7 @@ function render(keepScroll) {
   nav();
   const w = R.who;
   const crumb = w === 'home' ? 'Início' : `<span class="hl">${PEOPLE[w].n}</span> <span class="mut">/</span> ${SECS.find(s => s[0] === R.sec)[1]}`;
-  const top = `<div class="topbar"><button class="hb" data-pin aria-label="Abrir ou fechar o menu" title="Menu">${ICO('<path d="M4 6h16M4 12h16M4 18h16"/>')}</button><span class="crumb">${crumb}</span></div>`;
+  const top = `<div class="topbar"><span class="crumb">${crumb}</span></div>`;
   $('#view').innerHTML = top + (w === 'home' ? home() : `<div class="page">${{ trilha, study: studies, note: notes, image: images, project: projects, link: links }[R.sec](w)}</div>`);
   if (keepScroll) $('#view').scrollTop = sc;
 }
@@ -363,11 +363,10 @@ function showLb() {
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-go],[data-tg],[data-tab],[data-tab-go],[data-pin],[data-pre],[data-add],[data-del],[data-edit],[data-url],[data-note],[data-zoom],[data-lb],[data-fmt]');
+  const t = e.target.closest('[data-go],[data-tg],[data-tab],[data-tab-go],[data-pre],[data-add],[data-del],[data-edit],[data-url],[data-note],[data-zoom],[data-lb],[data-fmt]');
   if (!t) { if (e.target.id === 'modal') closeModal(); if (e.target.id === 'lb') $('#lb').hidden = true; return; }
   const d = t.dataset;
-  if (d.pin) togglePin();
-  else if (d.tab !== undefined && !d.tabGo) { UI.tab[R.sec] = d.tab; UI.q = ''; render(); $('#view').scrollTop = 0; }
+  if (d.tab !== undefined && !d.tabGo) { UI.tab[R.sec] = d.tab; UI.q = ''; render(); $('#view').scrollTop = 0; }
   else if (d.tabGo) { R.sec = d.tabGo; UI.tab[R.sec] = d.i; UI.q = ''; render(); $('#view').scrollTop = 0; }
   else if (d.pre !== undefined) { const f = $('#qa-t'); if (f) { f.value = d.pre; f.focus(); } }
   else if (d.go) go(d.go, d.sec);
@@ -435,8 +434,6 @@ document.addEventListener('submit', e => {
   const obj = { id: uid(), who: R.who, kind: 'study', title: t, body: '', url: u, stage: st, status: '', ts: Date.now() };
   S.items.push(obj); persist(); Sync.item(obj); render(true); toast('Tema adicionado'); $('#qa-t')?.focus();
 });
-function togglePin() { document.body.classList.toggle('pin'); try { localStorage.setItem('trilha-pin', document.body.classList.contains('pin') ? '1' : ''); } catch {} }
-try { if (localStorage.getItem('trilha-pin')) document.body.classList.add('pin'); } catch {}
 /* ---------- atualização automática ---------- */
 function updBox(html, close) {
   const m = $('#modal'); m.hidden = false;

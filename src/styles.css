@@ -18,7 +18,6 @@ body[data-who=yasmim]{--bg:#110d0d;--sf:#1b1414;--sf2:#271b1c;--ink:#f8ecec;--mu
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{--sw:68px;margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body.pin{--sw:264px}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--a);outline-offset:2px}
@@ -26,15 +25,16 @@ h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.015em}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;border:2px solid var(--bg)}
 
 /* ---------- Sidebar ---------- */
-.side{background:var(--side);color:#fff;position:fixed;left:0;top:0;bottom:0;width:var(--sw);z-index:15;display:flex;flex-direction:column;padding:18px 12px;overflow:hidden;transition:width .12s ease}
-body:not(.pin) .side:hover{width:264px;box-shadow:14px 0 40px rgba(0,0,0,.35)}
-body:not(.pin) .side:not(:hover) :is(.tx,.ct,.brand div,.nm,.pc,.side-foot button,.net span){display:none}
-.nv .tx{white-space:nowrap}
+.side{background:var(--side);color:#fff;position:fixed;left:0;top:0;bottom:0;width:68px;z-index:15;display:flex;flex-direction:column;padding:18px 12px;overflow:hidden;transition:width .2s cubic-bezier(.4,0,.2,1),box-shadow .2s}
+.side:hover{width:264px;box-shadow:14px 0 40px rgba(0,0,0,.35)}
+.side>*,.side nav{width:240px;flex:none}
+.side .tx,.side .ct,.side .brand div,.side .nm,.side .pc,.side .side-foot button,.side .net span{opacity:1;transition:opacity .16s ease .05s;white-space:nowrap}
+.side:not(:hover) :is(.tx,.ct,.brand div,.nm,.pc,.side-foot button,.net span){opacity:0;transition-delay:0s;transition-duration:.08s}
 .brand{display:flex;gap:12px;align-items:center;padding:0 4px;height:64px;flex:none;margin-bottom:6px}
 .brand svg{width:36px;height:36px;flex:none}
 .brand strong{display:block;font-size:16px}
 .brand span{font-size:12.5px;color:var(--side-ink)}
-.nv{display:flex;align-items:center;gap:12px;width:100%;height:40px;border:0;background:none;color:var(--side-ink);padding:0 13px;border-radius:10px;font-size:14px;font-weight:500;text-align:left}
+.nv{display:flex;align-items:center;gap:12px;width:240px;height:40px;border:0;background:none;color:var(--side-ink);padding:0 13px;border-radius:10px;font-size:14px;font-weight:500;text-align:left}
 .nv:hover{background:#1a1a20;color:#fff}
 .nv[aria-current=true]{background:#1f1f27;color:#fff}
 .nv svg{width:18px;height:18px;flex:none;opacity:.85}
@@ -49,7 +49,7 @@ body:not(.pin) .side:not(:hover) :is(.tx,.ct,.brand div,.nm,.pc,.side-foot butto
 .side-foot button:hover{color:#fff;background:#1a1a20}
 
 /* ---------- Layout geral ---------- */
-main{height:100vh;overflow-y:auto;margin-left:var(--sw);transition:margin-left .12s ease}
+main{height:100vh;overflow-y:auto;margin-left:68px}
 .page{max-width:1640px;margin:0 auto;padding:24px 40px 60px}
 .ph{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
 .ph h1{font-size:30px;font-weight:700}
@@ -236,10 +236,7 @@ body:not([data-who=home]) .lv-a{background:#3a1820;color:#f59cab}
 
 @media (max-width:1150px){.hero,.people,.grid2{grid-template-columns:1fr}.notes{grid-template-columns:240px minmax(0,1fr)}}
 
-.topbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:14px;padding:10px 40px;background:var(--bg);border-bottom:1px solid var(--line)}
-.hb{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--sf);display:grid;place-items:center;color:var(--ink)}
-.hb:hover{border-color:var(--a)}
-.hb svg{width:20px;height:20px}
+.topbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:14px;padding:14px 40px;background:var(--bg);border-bottom:1px solid var(--line)}
 .crumb{font-weight:600;font-size:15px}
 body[data-who=home] .home-wrap{padding-top:0}
 .stabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:16px}
@@ -290,3 +287,4 @@ body[data-who=home] .home-wrap{padding-top:0}
 
 #ver{color:#555563;margin-left:4px}
 body[data-who=home] .btn.ghost{color:var(--ink)}
+.net span{max-width:200px;overflow:hidden;text-overflow:ellipsis}
