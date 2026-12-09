@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data: blob: https://tvhpejyrjlhmczuvqydz.supabase.co; connect-src 'self' https://tvhpejyrjlhmczuvqydz.supabase.co wss://tvhpejyrjlhmczuvqydz.supabase.co; style-src 'self' 'unsafe-inline'; font-src 'self'">
+<title>Trilha N2</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-who="home">
+<aside class="side">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M9 22V10l7 6 7-6v12" fill="none" stroke="#0d0d10" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><strong>Trilha N2</strong><span>Suporte Técnico</span></div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="side-foot">
+    <div id="net" class="net"><i></i><span>Conectando…</span></div>
+    <button id="bk-exp">Exportar backup</button>
+    <button id="bk-imp">Importar backup</button>
+  </div>
+</aside>
+<main id="view"></main>
+<div id="modal" class="modal" hidden></div>
+<div id="lb" class="lb" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<script src="supabase.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

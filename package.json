@@ -1,0 +1,38 @@
+{
+  "name": "trilha-n2",
+  "productName": "Trilha N2",
+  "version": "1.0.0",
+  "description": "Painel de estudos para Suporte Técnico N2 de Raul e Yasmim",
+  "author": "Raul Silva Godoy",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.raulgodoy.trilhan2",
+    "productName": "Trilha N2",
+    "artifactName": "Trilha-N2-${version}-${os}-${arch}.${ext}",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "src/**/*", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Trilha N2"
+    },
+    "mac": { "target": [{ "target": "dmg", "arch": ["universal"] }], "icon": "build/icon.png", "category": "public.app-category.education" },
+    "linux": { "target": ["AppImage", "deb"], "icon": "build/icon.png", "category": "Education", "maintainer": "Raul Silva Godoy <rauldoi345@gmail.com>" },
+    "publish": null
+  }
+}
